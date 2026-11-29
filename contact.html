@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a free shoot idea | CryWolf Studios</title>
+<meta name="description" content="Tell CryWolf Studios what you sell and where you sell it. Get a free shoot idea and a price within two business days.">
+<meta property="og:title" content="Get a free shoot idea | CryWolf Studios">
+<meta property="og:description" content="Tell CryWolf Studios what you sell and where you sell it. Get a free shoot idea and a price within two business days.">
+<meta property="og:image" content="https://www.crywolfstudios.com/assets/img/og-1200x630.jpg">
+<link rel="canonical" href="https://www.crywolfstudios.com/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="logo" href="index.html"><img src="assets/img/6ed6762a.png" alt="CryWolf Studios home" width="227" height="67"></a>
+<nav id="nav" aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="real-first.html">Real First</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+<div class="top-actions"><a class="tape" href="contact.html">Free shoot idea</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</header>
+<main id="main">
+<section class="page-top">
+<h1>Get a free shoot idea</h1>
+<p class="lede">Tell us what you sell and where you sell it. Within two business days you'll get a shoot idea for your product and a price. It's free.</p>
+</section>
+<section class="rules contact">
+<form id="quote-form">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Brand or website<input name="brand" required></label>
+<label>What do you sell?<input name="product" placeholder="For example: boots, skincare, coffee"></label>
+<label>Where do you sell it?<select name="channel"><option>Shopify or own site</option><option>Amazon</option><option>Both</option><option>Other</option></select></label>
+<label>Offer<select name="offer"><option>Not sure yet</option><option>Finish</option><option>Product shoot</option><option>Launch</option><option>Monthly</option></select></label>
+<label>What do you need?<textarea name="message"></textarea></label>
+<button class="tape" type="submit">Get my shoot idea</button>
+<p class="form-status" role="status"></p>
+</form>
+<div class="col direct">
+<p class="note big-note">or reach us directly</p>
+<p><a href="mailto:hello@crywolfstudios.com">hello@crywolfstudios.com</a></p>
+<p><a href="tel:+12135884239">(213) 588-4239</a></p>
+<p>Based in Minnesota, shooting anywhere</p>
+</div>
+</section>
+<script>(function(){var p=new URLSearchParams(location.search).get('offer');if(!p)return;var s=document.querySelector('select[name=offer]');for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf(p)===0)s.selectedIndex=i}})();</script>
+<script type="module">
+import { createSubmission } from "./js/wix/submissions.js";
+const FORM_ID = "f58ff2f3-0147-4864-82ee-c87215642bfb";
+const KEYS = { name: "name_a1f4", email: "email_b2c7", brand: "brand_c3d8", product: "product_d4e9", channel: "channel_e5fa", offer: "offer_f6ab", message: "message_a7bc" };
+const form = document.getElementById("quote-form");
+if (form) {
+  const status = form.querySelector(".form-status");
+  const button = form.querySelector("button[type=submit]");
+  const el = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const values = {};
+    for (const field of Object.keys(KEYS)) {
+      const v = String(data.get(field) || "").trim();
+      if (v) { values[KEYS[field]] = v; }
+    }
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      await createSubmission(FORM_ID, values);
+      const first = (values[KEYS.name] || "").split(" ")[0];
+      const done = document.createElement("div");
+      done.className = "col";
+      done.id = "quote-thanks";
+      done.setAttribute("role", "status");
+      done.appendChild(el("h2", first ? "Got it, " + first + "." : "Got it."));
+      done.appendChild(el("p", "Your details are saved. Within two business days you'll get a shoot idea for your product and a price."));
+      const next = document.createElement("p");
+      const work = el("a", "See the work");
+      work.className = "text-link";
+      work.href = "work.html";
+      const prices = el("a", "See the prices");
+      prices.className = "text-link";
+      prices.href = "pricing.html";
+      prices.style.marginLeft = "20px";
+      next.appendChild(work);
+      next.appendChild(prices);
+      done.appendChild(next);
+      form.replaceWith(done);
+      done.scrollIntoView({ block: "center" });
+    } catch (err) {
+      button.disabled = false;
+      const lines = ["Name: " + (data.get("name") || ""), "Email: " + (data.get("email") || ""), "Brand / website: " + (data.get("brand") || ""), "Sells: " + (data.get("product") || ""), "Where: " + (data.get("channel") || ""), "Offer: " + (data.get("offer") || ""), "", String(data.get("message") || "")];
+      const link = el("a", "send it by email instead");
+      link.href = "mailto:hello@crywolfstudios.com?subject=" + encodeURIComponent("New inquiry from " + (data.get("brand") || "")) + "&body=" + encodeURIComponent(lines.join("\n"));
+      status.textContent = "That didn't go through. You can ";
+      status.appendChild(link);
+      status.appendChild(document.createTextNode("."));
+    }
+  });
+}
+</script>
+</main>
+<footer class="foot">
+<div class="foot-cols">
+<p>CryWolf Studios makes product photos, ads and video for online stores. Every product is photographed for real, and every file is labelled. Based in Minnesota, shooting anywhere.</p>
+<p><a href="mailto:hello@crywolfstudios.com">hello@crywolfstudios.com</a><br><a href="tel:+12135884239">(213) 588-4239</a></p>
+<p><a href="work.html">Work</a><br><a href="pricing.html">Pricing</a><br><a href="real-first.html">Real First</a><br><a href="faq.html">FAQ</a></p>
+</div>
+<p class="fine">&copy; <span id="year">2026</span> CryWolf Studios. WolvesCreative is now part of CryWolf.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
