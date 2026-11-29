@@ -208,7 +208,7 @@ form .tape{justify-self:start;margin-top:6px}
 .slide-foot{margin-top:28px}
 .reels{background:#000;color:#fff;border-top:0}
 .reels .block-note,.reels .kind{color:rgba(255,255,255,.6)}
-.reel-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reel-row{display:grid;grid-template-columns:repeat(auto-fit,calc((100% - 40px) / 3));justify-content:center;gap:20px}
 .reel{margin:0}
 .reel video,.ad video{width:100%;display:block;object-fit:cover;background:#111}
 .reel video{aspect-ratio:9/16}
