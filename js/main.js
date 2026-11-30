@@ -19,7 +19,7 @@ if(t){t.scrollBy({left:step(t)*Number(btn.dataset.dir),behavior:'smooth'})}
 var sl=document.querySelector('.slider'),cnt=document.querySelector('.slide-count');
 if(sl&&cnt){var tot=sl.children.length;sl.addEventListener('scroll',function(){
 var i=Math.min(tot,Math.round(sl.scrollLeft/step(sl))+1);cnt.textContent=i+' / '+tot},{passive:true})}
-var vids=document.querySelectorAll('.reel video,.ad video');
+var vids=document.querySelectorAll('.reel video,.ad video,.step video');
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!still){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
