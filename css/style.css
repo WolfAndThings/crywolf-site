@@ -152,7 +152,7 @@ form .tape{justify-self:start;margin-top:6px}
 .grid.feature .card:first-child img{aspect-ratio:auto;flex:1;min-height:0;height:100%}
 .hero.hero-wall{height:auto;min-height:0;background:#000;display:flex;flex-direction:column;padding-top:clamp(32px,5vh,72px)}
 .hero-wall .hero-copy{position:relative;left:auto;right:auto;bottom:auto;padding:0 var(--gut);max-width:none}
-.hero-wall h1{max-width:6em;font-size:var(--fs-xl);line-height:.98}
+.hero-wall h1{max-width:11em;font-size:clamp(44px,min(5.6vw,8.4vh),84px);line-height:.98}
 .hero-wall .sub{color:rgba(255,255,255,.9)}
 .hero-wall .sub2{color:rgba(255,255,255,.6)}
 .wall{display:grid;gap:10px;margin-top:clamp(48px,7vw,88px);padding-bottom:10px;overflow:hidden}
