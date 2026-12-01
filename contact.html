@@ -9,6 +9,8 @@
 <meta property="og:description" content="Tell CryWolf Studios what you sell and where you sell it. Get a free shoot idea and a price within two business days.">
 <meta property="og:image" content="https://www.crywolfstudios.com/assets/img/og-1200x630.jpg">
 <link rel="canonical" href="https://www.crywolfstudios.com/contact.html">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,9 +34,8 @@
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Brand or website<input name="brand" required></label>
 <label>What do you sell?<input name="product" placeholder="For example: boots, skincare, coffee"></label>
-<label>Where do you sell it?<select name="channel"><option>Shopify or own site</option><option>Amazon</option><option>Both</option><option>Other</option></select></label>
-<label>Offer<select name="offer"><option>Not sure yet</option><option>Finish</option><option>Product shoot</option><option>Launch</option><option>Monthly</option></select></label>
-<label>What do you need?<textarea name="message"></textarea></label>
+<label id="offer-field" hidden>Offer<select name="offer" disabled><option>Not sure yet</option><option>Finish</option><option>Product shoot</option><option>Launch</option><option>Monthly</option></select></label>
+<label>Anything else? (optional)<textarea name="message" placeholder="For example: a launch date, or where your ads run"></textarea></label>
 <button class="tape" type="submit">Get my shoot idea</button>
 <p class="form-status" role="status"></p>
 </form>
@@ -45,11 +46,11 @@
 <p>Based in Minnesota, shooting anywhere</p>
 </div>
 </section>
-<script>(function(){var p=new URLSearchParams(location.search).get('offer');if(!p)return;var s=document.querySelector('select[name=offer]');for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf(p)===0)s.selectedIndex=i}})();</script>
+<script>(function(){var p=new URLSearchParams(location.search).get('offer');if(!p)return;var s=document.querySelector('select[name=offer]');s.disabled=false;document.getElementById('offer-field').hidden=false;for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf(p)===0)s.selectedIndex=i}})();</script>
 <script type="module">
 import { createSubmission } from "./js/wix/submissions.js";
 const FORM_ID = "f58ff2f3-0147-4864-82ee-c87215642bfb";
-const KEYS = { name: "name_a1f4", email: "email_b2c7", brand: "brand_c3d8", product: "product_d4e9", channel: "channel_e5fa", offer: "offer_f6ab", message: "message_a7bc" };
+const KEYS = { name: "name_a1f4", email: "email_b2c7", brand: "brand_c3d8", product: "product_d4e9", offer: "offer_f6ab", message: "message_a7bc" };
 const form = document.getElementById("quote-form");
 if (form) {
   const status = form.querySelector(".form-status");
@@ -89,7 +90,7 @@ if (form) {
       done.scrollIntoView({ block: "center" });
     } catch (err) {
       button.disabled = false;
-      const lines = ["Name: " + (data.get("name") || ""), "Email: " + (data.get("email") || ""), "Brand / website: " + (data.get("brand") || ""), "Sells: " + (data.get("product") || ""), "Where: " + (data.get("channel") || ""), "Offer: " + (data.get("offer") || ""), "", String(data.get("message") || "")];
+      const lines = ["Name: " + (data.get("name") || ""), "Email: " + (data.get("email") || ""), "Brand / website: " + (data.get("brand") || ""), "Sells: " + (data.get("product") || ""), "Offer: " + (data.get("offer") || "Not sure yet"), "", String(data.get("message") || "")];
       const link = el("a", "send it by email instead");
       link.href = "mailto:hello@crywolfstudios.com?subject=" + encodeURIComponent("New inquiry from " + (data.get("brand") || "")) + "&body=" + encodeURIComponent(lines.join("\n"));
       status.textContent = "That didn't go through. You can ";
