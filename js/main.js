@@ -27,7 +27,7 @@ if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:
 vids.forEach(function(v){io.observe(v)})}
 else{vids.forEach(function(v){v.controls=true})}
 
-var bgs={'about':'assets/img/4452fd05-1800x1100.webp','how-it-works':'assets/img/32249edb-1800x1100.webp','index':'assets/img/d7e6cfad-1800x1100.webp'};
+var bgs={'about':'assets/img/4452fd05-1800x1100.webp','how-it-works':'assets/img/32249edb-1800x1100.webp','index':'assets/img/32249edb-1800x1100.webp'};
 var pg=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
 var end=document.querySelector('section.end');
 if(end&&bgs[pg]){
