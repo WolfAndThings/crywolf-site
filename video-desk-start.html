@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video desk setup | CryWolf Studios</title>
+<meta name="description" content="Onboarding form for CryWolf Studios video desk clients: brand files, taste, footage and where videos go.">
+<meta property="og:title" content="Video desk setup | CryWolf Studios">
+<meta property="og:description" content="Onboarding form for CryWolf Studios video desk clients: brand files, taste, footage and where videos go.">
+<meta property="og:image" content="https://www.crywolfstudios.com/assets/img/og-1200x630.jpg">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.crywolfstudios.com/video-desk-start.html">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.vd-form{display:grid;gap:22px;max-width:760px}
+.vd-form fieldset{border:0;border-top:1px solid var(--ink);padding:24px 0 0;margin:0;display:grid;gap:16px}
+.vd-form legend{font:700 var(--fs-m)/1.1 var(--serif);letter-spacing:-.02em;padding:0 0 4px}
+.vd-form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vd-form small{color:var(--grey);font-weight:400}
+.vd-form .checks{display:flex;flex-wrap:wrap;gap:10px}
+.vd-form .checks label{display:flex;align-items:center;gap:8px;border:1px solid #cfcfcf;padding:9px 14px;font-weight:400;cursor:pointer}
+.vd-form .checks input{width:18px;height:18px;padding:0;accent-color:var(--ink)}
+.vd-form .req{color:var(--amber)}
+.vd-done h2{margin-bottom:16px}
+.vd-done p{color:var(--grey);max-width:56ch}
+@media (max-width:700px){.vd-form .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="logo" href="index.html"><picture><source media="(max-width:700px)" srcset="assets/img/logo-wordmark.png" width="1040" height="188"><img src="assets/img/6ed6762a.png" alt="CryWolf Studios home" width="227" height="67"></picture></a>
+<nav id="nav" aria-label="Main"><ul><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="real-first.html">Real First</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+<div class="top-actions"><a class="tape" href="contact.html">Free shoot idea</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</header>
+<main id="main">
+<section class="page-top">
+<h1>Welcome to your video desk</h1>
+<p class="lede">One form, about 15 minutes. Everything here goes into your brand file, so every video starts from what you like. Your first video arrives within five business days.</p>
+</section>
+<section class="col-section">
+<form id="intake" class="vd-form" novalidate>
+<fieldset><legend>About you</legend>
+<div class="two"><label>Company <span class="req">*</span><input name="company" required autocomplete="organization"></label>
+<label>Your name <span class="req">*</span><input name="name" required autocomplete="name"></label></div>
+<div class="two"><label>Email <span class="req">*</span><input name="email" type="email" required autocomplete="email"></label>
+<label>Who gives final approval? <small>One name keeps rounds short</small><input name="approver"></label></div>
+</fieldset>
+<fieldset><legend>Your brand</legend>
+<label>Brand folder link <small>Logos, brand guide, templates. Drive, Dropbox or Box</small><input name="brandlink" type="url" placeholder="https://"></label>
+<label>Website<input name="website" type="url" placeholder="https://"></label>
+<div class="two"><label>Brand colors<input name="colors"></label><label>Brand fonts <small>We'll ask for licensed font files</small><input name="fonts"></label></div>
+<label>How names and titles should appear on screen<textarea name="names" style="min-height:90px"></textarea></label>
+</fieldset>
+<fieldset><legend>What you like, and what you don't</legend>
+<label>Three videos you love, and why <small>Links to anyone's videos are fine</small><textarea name="love" style="min-height:110px"></textarea></label>
+<label>Three you don't, and why<textarea name="hate" style="min-height:110px"></textarea></label>
+</fieldset>
+<fieldset><legend>Your first video</legend>
+<label>Footage link <span class="req">*</span><input name="footage" type="url" required placeholder="https://"></label>
+<label>What is it for, and who will watch it?<textarea name="purpose" style="min-height:90px"></textarea></label>
+<div><p style="font-weight:500;font-size:14px;margin-bottom:8px">Sizes you need</p><div class="checks"><label><input type="checkbox" name="sizes" value="16:9">16:9 wide</label><label><input type="checkbox" name="sizes" value="9:16">9:16 vertical</label><label><input type="checkbox" name="sizes" value="1:1">1:1 square</label></div></div>
+<label>Target length<input name="length" placeholder="For example: 90 seconds, plus a 30-second cut"></label>
+</fieldset>
+<fieldset><legend>Where videos go</legend>
+<div class="checks"><label><input type="checkbox" name="where" value="Website">Website</label><label><input type="checkbox" name="where" value="LinkedIn">LinkedIn</label><label><input type="checkbox" name="where" value="YouTube">YouTube</label><label><input type="checkbox" name="where" value="Instagram">Instagram</label><label><input type="checkbox" name="where" value="TikTok">TikTok</label><label><input type="checkbox" name="where" value="Email">Email</label><label><input type="checkbox" name="where" value="Events and sales">Events and sales</label></div>
+<label>Anything we should never do? <small>Music, words, visuals, competitors</small><textarea name="never" style="min-height:90px"></textarea></label>
+</fieldset>
+<div><button class="tape" type="submit">Send to CryWolf</button><p class="form-status" role="status"></p></div>
+</form>
+</section>
+<script type="module">
+import { createSubmission } from "./js/wix/submissions.js";
+const FORM_ID = "f58ff2f3-0147-4864-82ee-c87215642bfb";
+const MARK = "Video desk intake";
+const form = document.getElementById("intake");
+const status = form.querySelector(".form-status");
+const button = form.querySelector("button[type=submit]");
+const KEY = "crywolf-vd-intake";
+const read = () => { const d = new FormData(form); const o = {}; for (const [k, v] of d.entries()) { o[k] = o[k] ? o[k] + ", " + v : String(v).trim(); } return o; };
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) { for (const el of form.elements) { if (!el.name || !(el.name in saved)) continue; if (el.type === "checkbox") el.checked = saved[el.name].split(", ").includes(el.value); else el.value = saved[el.name]; } } } catch (e) {}
+form.addEventListener("input", () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {} });
+const summary = o => [
+  "VIDEO DESK INTAKE",
+  "Company: " + (o.company || ""), "Name: " + (o.name || ""), "Email: " + (o.email || ""), "Approver: " + (o.approver || "-"),
+  "Brand folder: " + (o.brandlink || "-"), "Website: " + (o.website || "-"), "Colors: " + (o.colors || "-"), "Fonts: " + (o.fonts || "-"),
+  "Names and titles: " + (o.names || "-"),
+  "Videos they love: " + (o.love || "-"), "Videos they don't: " + (o.hate || "-"),
+  "Footage: " + (o.footage || ""), "Purpose: " + (o.purpose || "-"), "Sizes: " + (o.sizes || "-"), "Length: " + (o.length || "-"),
+  "Where videos go: " + (o.where || "-"), "Never do: " + (o.never || "-")
+].join("\n");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const o = read();
+  const missing = ["company", "name", "email", "footage"].filter(k => !o[k]);
+  if (missing.length) { status.textContent = "Still needed: " + missing.join(", ") + "."; form.elements[missing[0]].focus(); return; }
+  const values = { name_a1f4: o.name, email_b2c7: o.email, brand_c3d8: o.company, product_d4e9: MARK, offer_f6ab: "Monthly", message_a7bc: summary(o) };
+  button.disabled = true;
+  status.textContent = "Sending...";
+  try {
+    await createSubmission(FORM_ID, values);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    const done = document.createElement("div");
+    done.className = "vd-done";
+    done.setAttribute("role", "status");
+    const h = document.createElement("h2"); h.textContent = "Got it, " + o.name.split(" ")[0] + ".";
+    const p = document.createElement("p"); p.textContent = "Your answers are saved. Within one business day you'll get an email with a link to book your 20-minute kickoff, and we start on your brand file now.";
+    done.append(h, p);
+    form.replaceWith(done);
+    done.scrollIntoView({ block: "center" });
+  } catch (err) {
+    button.disabled = false;
+    const link = document.createElement("a");
+    link.href = "mailto:hello@crywolfstudios.com?subject=" + encodeURIComponent("Video desk intake: " + o.company) + "&body=" + encodeURIComponent(summary(o));
+    link.textContent = "send it by email instead";
+    status.textContent = "That didn't go through. Your answers are kept on this page. You can ";
+    status.append(link, document.createTextNode(" (hello@crywolfstudios.com)."));
+  }
+});
+</script>
+</main>
+<footer class="foot">
+<div class="foot-cols">
+<p>CryWolf Studios makes product photos, ads and video for online stores. Every product is photographed for real, and every file is labelled. Based in Minnesota, shooting anywhere.</p>
+<p><a href="mailto:hello@crywolfstudios.com">hello@crywolfstudios.com</a><br><a href="tel:+12135884239">(213) 588-4239</a></p>
+<p><a href="work.html">Work</a><br><a href="pricing.html">Pricing</a><br><a href="real-first.html">Real First</a><br><a href="faq.html">FAQ</a></p>
+</div>
+<p class="fine">&copy; <span id="year">2026</span> CryWolf Studios. WolvesCreative is now part of CryWolf.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
